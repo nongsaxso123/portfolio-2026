@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sorrawit Thanakhwang | Software Engineering</title>
-<meta name="description" content="Software Engineering student at Mae Fah Luang University. I replace paperwork with software people actually use.">
+<meta name="description" content="Software engineering student in Chiang Rai, Thailand. I build full-stack web apps, from the database to the screen people use, with security in mind from day one.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
@@ -28,17 +28,23 @@
 
   <section class="sky">
     <canvas id="stars" aria-hidden="true"></canvas>
+    <button class="cat cat-scuba" type="button" aria-label="Scuba cat. Click to turn the sound on or off"><canvas width="226" height="256"></canvas></button>
+    <video class="cat-src cat-scuba-src" src="images/scuba-cat.mp4" muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+    <button class="cat cat-boxing" type="button" aria-label="Boxing cat. Click to turn the sound on or off"><canvas width="294" height="200"></canvas></button>
+    <video class="cat-src cat-boxing-src" src="images/boxing-cat.mp4" muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+    <button class="cat cat-dramatic" type="button" aria-label="Dramatic kitten. Click to turn the sound on or off"><canvas width="224" height="300"></canvas></button>
+    <video class="cat-src cat-dramatic-src" src="images/dramatic-cat.mp4" muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
     <div class="hero wrap">
       <div class="hero-text">
-        <h1>Hello, I'm<br><span class="grad">Sorrawit.</span></h1>
-        <p class="lead">Software Engineering student at Mae Fah Luang University. I replace paperwork with software people actually use, from a university print office to a hospital clinic.</p>
-        <p class="lead">Looking for a 16-week co-op in digital transformation, 24 May to 10 Sep 2027. My <b>projects</b> and <b>skills</b> are below.</p>
+        <h1><span class="l1">Hello, I'm</span><br><span class="grad">Sorrawit.</span></h1>
+        <p class="lead">I build full-stack web apps, from the database to the screen people use, with security in mind from day one.</p>
+        <p class="lead">Software engineering student in Chiang Rai, Thailand.</p>
         <div class="cta">
           <a class="btn" href="#projects">See the projects</a>
           <a class="btn ghost" href="#contact">Contact me</a>
         </div>
       </div>
-      <button class="face" type="button" aria-label="Photo of Sorrawit. Click to replay the animation"><img src="images/face.jpg" alt="" width="480" height="480"></button>
+      <button class="face" type="button" aria-label="Photo of Sorrawit. Click to replay the animation"><span class="ring"><img src="images/face.jpg" alt="" width="480" height="480"></span></button>
     </div>
   </section>
 
@@ -143,8 +149,9 @@
     <h2>About</h2>
     <div class="about-grid">
     <div class="cols">
-      <p>I like taking something I was taught and trying it on a real problem. Threat modelling, the OWASP Top 10 and user testing all started as coursework. I used them with an office that still ran on paper and with a hospital team that needed a safer check before prescribing.</p>
-      <p>The goal is usually simple: fewer manual steps, and a system the people who own it can run without calling a developer. I learn fastest from people who show me how they work, and I am glad to take on how a team does things.</p>
+      <p>My two biggest projects both started with paper. A printing request carried by hand to the registrar's office. A metformin check a hospital team had to get right before every prescription.</p>
+      <p>The part I like most comes after the code works: putting it in front of the people who will use it every day. Their first test runs caught things no spec would have, and fixing those is what made the software stick.</p>
+      <p class="kicker">School taught me the tools. Real users taught me what to build with them.</p>
     </div>
     <figure class="flow-fig" aria-label="A paper request form becomes a four step web workflow">
         <svg viewBox="0 0 560 360" role="img">
@@ -171,13 +178,13 @@
           <g class="step s2"><circle cx="330" cy="140" r="14"/><text x="356" y="136" class="lbl">Approve</text><text x="356" y="154" class="cap">one queue for officers</text></g>
           <g class="step s3"><circle cx="330" cy="210" r="14"/><text x="356" y="206" class="lbl">Print</text><text x="356" y="224" class="cap">tracked in the dashboard</text></g>
           <g class="step s4"><circle cx="330" cy="280" r="14"/><text x="356" y="276" class="lbl">Hand over</text><text x="356" y="294" class="cap">with a claim code</text></g>
-          <g class="code"><rect x="452" y="262" width="84" height="30" rx="6"/><text x="494" y="282" text-anchor="middle">814079</text></g>
+          <g class="code"><rect x="356" y="306" width="84" height="30" rx="6"/><text x="398" y="326" text-anchor="middle">814079</text></g>
         </svg>
       </figure>
     </div>
     <dl class="facts">
       <div><dt>Education</dt><dd>B.Eng. Software Engineering, Mae Fah Luang University, 2022 to 2027. GPA 3.29</dd></div>
-      <div><dt>Co-op</dt><dd>Available 24 May to 10 Sep 2027. Can relocate to Lamphun</dd></div>
+      <div><dt>Co-op</dt><dd>Open to a 16-week co-op, 24 May to 10 Sep 2027</dd></div>
       <div><dt>Languages</dt><dd>Thai (native), English (intermediate)</dd></div>
     </dl>
   </section>
@@ -185,12 +192,12 @@
   <section id="skills" class="wrap reveal">
     <h2>Skills</h2>
     <dl class="skills">
-      <div><dt>Process</dt><dd>Process mapping, requirements (SRS, backlog), user acceptance testing with real users, user manuals</dd></div>
-      <div><dt>Web</dt><dd>HTML, CSS, JavaScript, TypeScript, Node.js, Express, Next.js, React</dd></div>
-      <div><dt>Data</dt><dd>SQL (PostgreSQL, SQLite), Prisma, Python, dashboards, Excel and CSV exports</dd></div>
-      <div><dt>Security</dt><dd>OWASP Top 10, STRIDE threat modelling, OWASP ZAP, Burp Suite, Trivy</dd></div>
-      <div><dt>DevOps</dt><dd>Git, Docker, Caddy, Vercel, GitHub Actions</dd></div>
-      <div><dt>AI tools</dt><dd>Claude Code. I plan the change, review the code it writes and test it myself</dd></div>
+      <div><dt>Web</dt><dd><ul class="stack"><li><img src="images/skills/html5.svg" alt="" width="22" height="22" loading="lazy">HTML</li><li><img src="images/skills/css.svg" alt="" width="22" height="22" loading="lazy">CSS</li><li><img src="images/skills/javascript.svg" alt="" width="22" height="22" loading="lazy">JavaScript</li><li><img src="images/skills/typescript.svg" alt="" width="22" height="22" loading="lazy">TypeScript</li><li><img src="images/skills/nodedotjs.svg" alt="" width="22" height="22" loading="lazy">Node.js</li><li><img src="images/skills/express.svg" alt="" width="22" height="22" loading="lazy">Express</li><li><img src="images/skills/nextdotjs.svg" alt="" width="22" height="22" loading="lazy">Next.js</li><li><img src="images/skills/react.svg" alt="" width="22" height="22" loading="lazy">React</li></ul></dd></div>
+      <div><dt>Data</dt><dd><ul class="stack"><li><img src="images/skills/postgresql.svg" alt="" width="22" height="22" loading="lazy">PostgreSQL</li><li><img src="images/skills/sqlite.svg" alt="" width="22" height="22" loading="lazy">SQLite</li><li><img src="images/skills/prisma.svg" alt="" width="22" height="22" loading="lazy">Prisma</li><li><img src="images/skills/python.svg" alt="" width="22" height="22" loading="lazy">Python</li><li><img src="images/skills/layout-dashboard.svg" alt="" width="22" height="22" loading="lazy">Dashboards</li><li><img src="images/skills/file-spreadsheet.svg" alt="" width="22" height="22" loading="lazy">Excel and CSV exports</li></ul></dd></div>
+      <div><dt>Security</dt><dd><ul class="stack"><li><img src="images/skills/owasp.svg" alt="" width="22" height="22" loading="lazy">OWASP Top 10</li><li><img src="images/skills/shield-alert.svg" alt="" width="22" height="22" loading="lazy">STRIDE threat modelling</li><li><img src="images/skills/zap.svg" alt="" width="22" height="22" loading="lazy">OWASP ZAP</li><li><img src="images/skills/burpsuite.svg" alt="" width="22" height="22" loading="lazy">Burp Suite</li><li><img src="images/skills/trivy.svg" alt="" width="22" height="22" loading="lazy">Trivy</li></ul></dd></div>
+      <div><dt>DevOps</dt><dd><ul class="stack"><li><img src="images/skills/git.svg" alt="" width="22" height="22" loading="lazy">Git</li><li><img src="images/skills/docker.svg" alt="" width="22" height="22" loading="lazy">Docker</li><li><img src="images/skills/caddy.svg" alt="" width="22" height="22" loading="lazy">Caddy</li><li><img src="images/skills/vercel.svg" alt="" width="22" height="22" loading="lazy">Vercel</li><li><img src="images/skills/githubactions.svg" alt="" width="22" height="22" loading="lazy">GitHub Actions</li></ul></dd></div>
+      <div><dt>Process</dt><dd><ul class="stack"><li><img src="images/skills/workflow.svg" alt="" width="22" height="22" loading="lazy">Process mapping</li><li><img src="images/skills/clipboard-list.svg" alt="" width="22" height="22" loading="lazy">Requirements (SRS, backlog)</li><li><img src="images/skills/user-check.svg" alt="" width="22" height="22" loading="lazy">User acceptance testing</li><li><img src="images/skills/book-open.svg" alt="" width="22" height="22" loading="lazy">User manuals</li></ul></dd></div>
+      <div><dt>AI tools</dt><dd><ul class="stack"><li><img src="images/skills/claude.svg" alt="" width="22" height="22" loading="lazy">Claude Code</li></ul><p class="note">I plan the change, review the code it writes and test it myself.</p></dd></div>
     </dl>
   </section>
 

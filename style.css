@@ -44,17 +44,48 @@ b{font-weight:700}
 .lead b{color:var(--ink)}
 .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
 
+/* title: a spaceship flies through and the words appear in its wake,
+   then the rest of the hero pops up */
+.hero h1{position:relative}
+.hero h1 .l1,.hero h1 .grad{display:inline-block}
+.js .hero h1 .l1{clip-path:inset(-30% 100% -30% 0)}
+.js .hero h1 .grad{clip-path:inset(-30% 0 -30% 100%)}
+.ship{position:absolute;left:0;top:0;width:68px;height:34px;z-index:3;pointer-events:none;will-change:transform}
+.ship svg{position:relative;width:100%;height:100%;display:block;overflow:visible}
+.ship .trail{position:absolute;right:calc(100% - 14px);top:50%;width:220px;height:4px;margin-top:-2px;border-radius:4px;background:linear-gradient(90deg,transparent,rgba(139,92,246,.55) 55%,rgba(56,212,232,.95));filter:blur(.6px)}
+.ship .flame{transform-origin:14px 17px;animation:flick .09s ease-in-out infinite alternate}
+@keyframes flick{from{transform:scaleX(.8)}to{transform:scaleX(1.6)}}
+.js .hero .lead,.js .hero .cta{opacity:0}
+.hero-text.popped .lead,.hero-text.popped .cta{animation:pop .7s cubic-bezier(.3,1.6,.5,1) both}
+.hero-text.popped .lead+.lead{animation-delay:.12s}
+.hero-text.popped .cta{animation-delay:.24s}
+@keyframes pop{0%{opacity:0;transform:translateY(28px) scale(.96)}100%{opacity:1;transform:none}}
+
+/* meme cats: green screen clips, keyed in the browser, drifting round the hero */
+.cat{position:absolute;left:0;top:0;z-index:6;width:120px;padding:0;border:0;background:none;cursor:pointer;opacity:0;transform:scale(0);transition:opacity .4s;will-change:transform}
+.cat.on{opacity:1}
+.cat-scuba{aspect-ratio:226/256}
+.cat-boxing{width:170px;aspect-ratio:294/200}
+.cat-dramatic{width:110px;aspect-ratio:224/300}
+.cat canvas{width:100%;height:100%;display:block;filter:drop-shadow(0 8px 18px rgba(56,212,232,.35))}
+.cat-src{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.js .cat:not(.on){visibility:hidden}
+
 /* photo: circle on a gradient, slides in, overshoots, settles */
-.face{justify-self:center;width:min(100%,400px);aspect-ratio:1;padding:0;border:0;border-radius:50%;overflow:hidden;background:var(--grad);cursor:pointer;box-shadow:0 0 0 1px rgba(255,255,255,.06),0 30px 80px -30px var(--p)}
-.face img{width:100%;height:100%;object-fit:cover}
-.js .face img{transform:translateX(-115%)}
-.face.go img{animation:slidein 1.5s cubic-bezier(.3,0,.2,1) forwards}
+.face{-webkit-appearance:none;appearance:none;display:block;justify-self:center;width:min(100%,400px);aspect-ratio:1;padding:0;border:0;border-radius:50%;background:var(--grad);cursor:pointer;box-shadow:0 0 0 1px rgba(255,255,255,.06),0 30px 80px -30px var(--p)}
+/* the photo is its own round disc in front of everything: it rolls in from the
+   right edge of the screen, overshoots the frame, then settles into it */
+.face{position:relative;z-index:5}
+.face .ring{display:block;width:100%;height:100%}
+.face img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.js .face img{transform:translateX(100vw) rotate(360deg)}
+.face.go img{animation:slidein 2.6s ease-in-out forwards}
 @keyframes slidein{
-  0%{transform:translateX(-115%) rotate(-8deg)}
-  45%{transform:translateX(38%) rotate(10deg)}
-  58%{transform:translateX(38%) rotate(10deg)}
-  78%{transform:translateX(-10%) rotate(-4deg)}
-  90%{transform:translateX(4%) rotate(1deg)}
+  0%{transform:translateX(100vw) rotate(360deg);animation-timing-function:cubic-bezier(.2,.6,.35,1)}
+  48%{transform:translateX(-28%) rotate(-10deg)}
+  60%{transform:translateX(-28%) rotate(-10deg)}
+  80%{transform:translateX(8%) rotate(3deg)}
+  92%{transform:translateX(-2%) rotate(-1deg)}
   100%{transform:none}}
 
 /* sections */
@@ -115,6 +146,7 @@ figcaption{font-size:.84rem;color:var(--muted);margin-top:12px}
 .about-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
 .cols{display:grid;gap:18px}
 .cols p{margin:0;font-size:1.1rem;color:#d4d4d8}
+.cols .kicker{font-size:1.3rem;font-weight:700;letter-spacing:-.01em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .flow-fig{margin:0;background:var(--card);border-radius:24px;padding:24px}
 .flow-fig svg{width:100%;height:auto;overflow:visible}
 .sheet{fill:#f4f4f5;stroke:none}
@@ -149,6 +181,11 @@ figcaption{font-size:.84rem;color:var(--muted);margin-top:12px}
 .facts div,.skills div{background:var(--card);border-radius:18px;padding:22px 24px;border:1px solid rgba(255,255,255,.04)}
 dt{font-weight:700;margin-bottom:6px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
 dd{margin:0;color:#d4d4d8}
+.stack{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.stack li{display:inline-flex;align-items:center;gap:8px;background:var(--card2);border-radius:10px;padding:8px 12px;font-size:.92rem;font-weight:500;color:var(--ink);transition:transform .15s,background .15s}
+.stack li:hover{transform:translateY(-2px);background:#2c2c33}
+.stack img{width:20px;height:20px;flex:none}
+.note{margin:12px 0 0;font-size:.92rem;color:var(--muted)}
 
 /* contact */
 .ways{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -174,6 +211,11 @@ footer p{margin:0;border-top:1px solid var(--rule);padding-top:24px}
   .shots{position:static}
 }
 @media (max-width:640px){
+  .cat{width:80px}
+  .cat-boxing{width:115px}
+  .cat-dramatic{width:75px}
+  .ship{width:48px;height:24px}
+  .ship .trail{width:140px;height:3px}
   body{font-size:16px}
   .top{padding:12px 16px}
   .top nav{gap:14px}
@@ -188,5 +230,8 @@ footer p{margin:0;border-top:1px solid var(--rule);padding-top:24px}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .sign{stroke-dashoffset:0}.code{opacity:1}
   .js .face img{transform:none}
+  .cat,.cat-src{display:none}
+  .js .hero h1 .l1,.js .hero h1 .grad{clip-path:none}
+  .js .hero .lead,.js .hero .cta{opacity:1}
   .js .reveal{opacity:1;transform:none}
 }
