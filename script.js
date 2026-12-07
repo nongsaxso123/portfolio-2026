@@ -15,6 +15,16 @@
     to.scrollIntoView({ behavior: still ? "auto" : "smooth" });
   });
 
+  // phone menu: the button opens the link list; picking a link or tapping
+  // outside closes it again
+  const menu = document.querySelector(".menu"), bar = document.querySelector(".top");
+  if (menu) {
+    const setOpen = open => { bar.classList.toggle("open", open); menu.setAttribute("aria-expanded", open); menu.setAttribute("aria-label", open ? "Close menu" : "Open menu"); };
+    menu.addEventListener("click", e => { e.stopPropagation(); setOpen(!bar.classList.contains("open")); });
+    document.addEventListener("click", e => { if (!e.target.closest(".menu")) setOpen(false); });
+    addEventListener("keydown", e => { if (e.key === "Escape") setOpen(false); });
+  }
+
   // header turns solid once the page scrolls past the top
   const top = document.querySelector(".top");
   const solid = () => top.classList.toggle("solid", scrollY > 40);
