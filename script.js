@@ -2,6 +2,44 @@
 {
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // header turns solid once the page scrolls past the top
+  const top = document.querySelector(".top");
+  const solid = () => top.classList.toggle("solid", scrollY > 40);
+  addEventListener("scroll", solid, { passive: true }); solid();
+
+  // starfield behind the hero: slow drift and a soft twinkle
+  const sky = document.getElementById("stars");
+  if (sky) {
+    const ctx = sky.getContext("2d");
+    let W = 0, H = 0, stars = [], raf = 0, on = true;
+    const size = () => {
+      const r = devicePixelRatio || 1;
+      W = sky.clientWidth; H = sky.clientHeight;
+      sky.width = W * r; sky.height = H * r; ctx.setTransform(r, 0, 0, r, 0, 0);
+      const n = Math.round(W * H / 2600);
+      stars = Array.from({ length: n }, () => ({
+        x: Math.random() * W, y: Math.random() * H,
+        r: Math.random() < .9 ? Math.random() * .9 + .3 : Math.random() * 1.2 + 1,
+        a: Math.random() * Math.PI * 2, s: Math.random() * .015 + .004, v: Math.random() * .12 + .02 }));
+    };
+    const draw = () => {
+      ctx.clearRect(0, 0, W, H);
+      for (const st of stars) {
+        st.a += st.s; st.y -= still ? 0 : st.v;
+        if (st.y < -2) { st.y = H + 2; st.x = Math.random() * W; }
+        ctx.globalAlpha = .45 + .55 * Math.abs(Math.sin(st.a));
+        ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, 6.283); ctx.fill();
+      }
+      if (on && !still) raf = requestAnimationFrame(draw);
+    };
+    const resizer = new ResizeObserver(() => { size(); draw(); });
+    resizer.observe(sky);
+    const skyWatch = new IntersectionObserver(([e]) => {
+      on = e.isIntersecting; cancelAnimationFrame(raf); if (on) draw();
+    });
+    skyWatch.observe(sky);
+  }
+
   // photo: play the slide-in once on load, and again on click
   const face = document.querySelector(".face");
   if (face && !still) {

@@ -7,14 +7,14 @@
 <meta name="description" content="Software Engineering student at Mae Fah Luang University. I build web workflows that replace paper and manual steps.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Source+Sans+3:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 
 <header class="top">
-  <a class="brand" href="#top">Sorrawit Thanakhwang</a>
+  <a class="brand" href="#top" aria-label="Sorrawit Thanakhwang, back to top"><span>{</span>ST<span>}</span></a>
   <nav aria-label="Main">
     <a href="#projects">Projects</a>
     <a href="#about">About</a>
@@ -26,47 +26,20 @@
 
 <main id="top">
 
-  <section class="hero wrap">
-    <div class="hero-text">
-      <button class="face" type="button" aria-label="Photo of Sorrawit. Click to replay the animation"><img src="images/face.jpg" alt="" width="480" height="480"></button>
-      <p class="eyebrow">Software Engineering, Mae Fah Luang University</p>
-      <h1>I turn paper forms and manual steps into web workflows people can run.</h1>
-      <p class="lead">Fourth-year student. I learn a method in class, then use it on a real problem with the people who have it: a university office and a hospital pharmacy team.</p>
-      <p class="lead">Looking for a 16-week co-op in digital transformation, 24 May to 10 Sep 2027.</p>
-      <div class="cta">
-        <a class="btn" href="#projects">See the projects</a>
-        <a class="btn ghost" href="#contact">Contact me</a>
+  <section class="sky">
+    <canvas id="stars" aria-hidden="true"></canvas>
+    <div class="hero wrap">
+      <div class="hero-text">
+        <h1>Hello, I'm<br><span class="grad">Sorrawit.</span></h1>
+        <p class="lead">Software Engineering student at Mae Fah Luang University. I turn paper forms and manual steps into web workflows that the people who own them can run.</p>
+        <p class="lead">Looking for a 16-week co-op in digital transformation, 24 May to 10 Sep 2027. My <b>projects</b> and <b>skills</b> are below.</p>
+        <div class="cta">
+          <a class="btn" href="#projects">See the projects</a>
+          <a class="btn ghost" href="#contact">Contact me</a>
+        </div>
       </div>
+      <button class="face" type="button" aria-label="Photo of Sorrawit. Click to replay the animation"><img src="images/face.jpg" alt="" width="480" height="480"></button>
     </div>
-
-    <figure class="hero-fig" aria-label="A paper request form becomes a four step web workflow">
-      <svg viewBox="0 0 560 360" role="img">
-        <title>Paper form to web workflow</title>
-        <g class="paper">
-          <rect x="24" y="46" width="186" height="246" rx="6" class="sheet"/>
-          <rect x="44" y="68" width="96" height="10" rx="2" class="ink"/>
-          <rect x="44" y="98" width="146" height="6" rx="2" class="faint"/>
-          <rect x="44" y="116" width="120" height="6" rx="2" class="faint"/>
-          <rect x="44" y="134" width="146" height="6" rx="2" class="faint"/>
-          <rect x="44" y="152" width="92" height="6" rx="2" class="faint"/>
-          <rect x="44" y="180" width="146" height="34" rx="3" class="box"/>
-          <rect x="44" y="232" width="64" height="40" rx="3" class="box"/>
-          <path d="M120 262c10-14 22-14 30-4s18 8 28-6" class="sign"/>
-        </g>
-        <text x="117" y="322" class="cap" text-anchor="middle">Paper form, signed by hand</text>
-
-        <path d="M230 170h56" class="arrow"/>
-        <path d="M278 162l10 8-10 8" class="arrow"/>
-
-        <path d="M330 70V280" class="track"/>
-        <circle class="tok" cx="330" cy="70" r="7"/>
-        <g class="step s1"><circle cx="330" cy="70" r="14"/><text x="356" y="66" class="lbl">Submit</text><text x="356" y="84" class="cap">online, with live status</text></g>
-        <g class="step s2"><circle cx="330" cy="140" r="14"/><text x="356" y="136" class="lbl">Approve</text><text x="356" y="154" class="cap">one queue for officers</text></g>
-        <g class="step s3"><circle cx="330" cy="210" r="14"/><text x="356" y="206" class="lbl">Print</text><text x="356" y="224" class="cap">tracked in the dashboard</text></g>
-        <g class="step s4"><circle cx="330" cy="280" r="14"/><text x="356" y="276" class="lbl">Hand over</text><text x="356" y="294" class="cap">with a claim code</text></g>
-        <g class="code"><rect x="452" y="262" width="84" height="30" rx="6"/><text x="494" y="282" text-anchor="middle">814079</text></g>
-      </svg>
-    </figure>
   </section>
 
   <section id="projects" class="wrap">
@@ -84,7 +57,7 @@
           <li>Security designed against the OWASP Top 10; admins manage officers, departments and locations without a developer</li>
           <li>Acceptance tested with the office staff before deployment</li>
         </ul>
-        <p class="tech">Node.js, Express, EJS, PostgreSQL, Prisma, Passport, Puppeteer, Docker, Caddy</p>
+        <p class="tech"><span>Node.js</span><span>Express</span><span>EJS</span><span>PostgreSQL</span><span>Prisma</span><span>Passport</span><span>Puppeteer</span><span>Docker</span><span>Caddy</span></p>
         <p class="links"><a href="https://github.com/nongsaxso123/Document-Printing-Request-System" target="_blank" rel="noopener">Code on GitHub</a></p>
       </div>
       <figure class="shots">
@@ -118,7 +91,7 @@
           <li>Tested with hospital staff, fixed what they raised, tested again, then handed over to the hospital</li>
           <li>Three user roles, an append-only audit log for Thai PDPA and the Computer Crime Act, and 165 unit tests</li>
         </ul>
-        <p class="tech">Next.js, React, TypeScript, PostgreSQL (Neon), Prisma, Zod, Vitest, Vercel</p>
+        <p class="tech"><span>Next.js</span><span>React</span><span>TypeScript</span><span>PostgreSQL (Neon)</span><span>Prisma</span><span>Zod</span><span>Vitest</span><span>Vercel</span></p>
         <p class="links"><a href="https://github.com/tpose-corp/mala-risk-screening" target="_blank" rel="noopener">Code on GitHub</a></p>
       </div>
       <figure class="shots">
@@ -149,7 +122,7 @@
           <li>I owned login, session and secret handling: SQL injection in login, admin self-registration, a hard-coded JWT key, and unsalted MD5 passwords moved to argon2id</li>
           <li>As a team we fixed all 14 findings (3 critical, 7 high) and replayed every attack to confirm it was blocked</li>
         </ul>
-        <p class="tech">Python, Flask, SQLite, JWT, Docker, OWASP ZAP, Burp Suite, Trivy</p>
+        <p class="tech"><span>Python</span><span>Flask</span><span>SQLite</span><span>JWT</span><span>Docker</span><span>OWASP ZAP</span><span>Burp Suite</span><span>Trivy</span></p>
         <p class="links"><a href="https://github.com/nongsaxso123/software-security" target="_blank" rel="noopener">Code on GitHub</a></p>
       </div>
       <figure class="vault" id="vault">
@@ -168,9 +141,39 @@
 
   <section id="about" class="wrap about reveal">
     <h2>About</h2>
+    <div class="about-grid">
     <div class="cols">
       <p>I like taking something I was taught and trying it on a real problem. Threat modelling, the OWASP Top 10 and user testing all started as coursework. I used them with an office that still ran on paper and with a hospital team that needed a safer check before prescribing.</p>
       <p>The goal is usually simple: fewer manual steps, and a system the people who own it can run without calling a developer. I learn fastest from people who show me how they work, and I am glad to take on how a team does things.</p>
+    </div>
+    <figure class="flow-fig" aria-label="A paper request form becomes a four step web workflow">
+        <svg viewBox="0 0 560 360" role="img">
+          <title>Paper form to web workflow</title>
+          <g class="paper">
+            <rect x="24" y="46" width="186" height="246" rx="6" class="sheet"/>
+            <rect x="44" y="68" width="96" height="10" rx="2" class="ink"/>
+            <rect x="44" y="98" width="146" height="6" rx="2" class="faint"/>
+            <rect x="44" y="116" width="120" height="6" rx="2" class="faint"/>
+            <rect x="44" y="134" width="146" height="6" rx="2" class="faint"/>
+            <rect x="44" y="152" width="92" height="6" rx="2" class="faint"/>
+            <rect x="44" y="180" width="146" height="34" rx="3" class="box"/>
+            <rect x="44" y="232" width="64" height="40" rx="3" class="box"/>
+            <path d="M120 262c10-14 22-14 30-4s18 8 28-6" class="sign"/>
+          </g>
+          <text x="117" y="322" class="cap" text-anchor="middle">Paper form, signed by hand</text>
+  
+          <path d="M230 170h56" class="arrow"/>
+          <path d="M278 162l10 8-10 8" class="arrow"/>
+  
+          <path d="M330 70V280" class="track"/>
+          <circle class="tok" cx="330" cy="70" r="7"/>
+          <g class="step s1"><circle cx="330" cy="70" r="14"/><text x="356" y="66" class="lbl">Submit</text><text x="356" y="84" class="cap">online, with live status</text></g>
+          <g class="step s2"><circle cx="330" cy="140" r="14"/><text x="356" y="136" class="lbl">Approve</text><text x="356" y="154" class="cap">one queue for officers</text></g>
+          <g class="step s3"><circle cx="330" cy="210" r="14"/><text x="356" y="206" class="lbl">Print</text><text x="356" y="224" class="cap">tracked in the dashboard</text></g>
+          <g class="step s4"><circle cx="330" cy="280" r="14"/><text x="356" y="276" class="lbl">Hand over</text><text x="356" y="294" class="cap">with a claim code</text></g>
+          <g class="code"><rect x="452" y="262" width="84" height="30" rx="6"/><text x="494" y="282" text-anchor="middle">814079</text></g>
+        </svg>
+      </figure>
     </div>
     <dl class="facts">
       <div><dt>Education</dt><dd>B.Eng. Software Engineering, Mae Fah Luang University, 2022 to 2027. GPA 3.29</dd></div>
