@@ -37,6 +37,17 @@ img{max-width:100%;display:block}
 
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center;padding-top:72px;padding-bottom:88px}
+/* photo: slides into its frame, overshoots, then settles back */
+.face{display:block;width:128px;height:128px;padding:0;margin:0 0 22px;border:3px solid var(--ink);border-radius:18px;overflow:hidden;background:var(--soft);cursor:pointer;box-shadow:6px 6px 0 var(--accent)}
+.face img{width:100%;height:100%;object-fit:cover}.js .face img{transform:translateX(-115%)}
+.face.go img{animation:slidein 1.5s cubic-bezier(.3,0,.2,1) forwards}
+@keyframes slidein{
+  0%{transform:translateX(-115%) rotate(-8deg)}
+  45%{transform:translateX(38%) rotate(10deg)}
+  58%{transform:translateX(38%) rotate(10deg)}
+  78%{transform:translateX(-10%) rotate(-4deg)}
+  90%{transform:translateX(4%) rotate(1deg)}
+  100%{transform:none}}
 .eyebrow{color:var(--muted);margin:0 0 14px;font-size:.98rem}
 .hero h1{font-size:clamp(2.1rem,4.4vw,3.25rem);letter-spacing:-.01em}
 .lead{color:var(--muted);font-size:1.12rem;margin:18px 0 0;max-width:36em}
@@ -164,5 +175,6 @@ footer{color:var(--muted);font-size:.9rem;padding-bottom:40px}footer p{margin:0;
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .sign{stroke-dashoffset:0}.code{opacity:1}
+  .js .face img{transform:none}
   .js .reveal{opacity:1;transform:none}
 }

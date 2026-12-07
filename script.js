@@ -2,6 +2,14 @@
 {
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // photo: play the slide-in once on load, and again on click
+  const face = document.querySelector(".face");
+  if (face && !still) {
+    const play = () => { face.classList.remove("go"); void face.offsetWidth; face.classList.add("go"); };
+    setTimeout(play, 300);
+    face.addEventListener("click", play);
+  }
+
   // fade sections in as they scroll into view
   const revealer = new IntersectionObserver(entries => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); revealer.unobserve(e.target); } });
