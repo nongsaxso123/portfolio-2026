@@ -1,143 +1,212 @@
 <!DOCTYPE html>
-<html lang="th">
-
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio | Sorrawit</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sorrawit Thanakhwang | Software Engineering</title>
+<meta name="description" content="Software Engineering student at Mae Fah Luang University. I build web workflows that replace paper and manual steps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Source+Sans+3:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
-
 <body>
 
-    <header>
-        <h1>Portfolio</h1>
-        <nav>
-            <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#project">Project</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
+<header class="top">
+  <a class="brand" href="#top">Sorrawit Thanakhwang</a>
+  <nav aria-label="Main">
+    <a href="#projects">Projects</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+    <a class="btn small" href="Sorrawit_Thanakhwang_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+  </nav>
+</header>
 
-    <main>
-        <section id="home" class="hero">
-            <div class="hero-content">
-                <figure class="hero-figure">
-                    <img src="images/profile.jpg" class="hero-avatar" alt="my-profile">
-                </figure>
-                <div class="hero-text">
-                    <p class="hero-greeting">👋 Hello, my name is</p>
-                    <p class="hero-name"><span class="name">Sorrawit</span> Thanakhwang</p>
-                    <p class="hero-role">Full-Stack Developer &amp; Software Engineering Student</p>
-                    <p class="hero-desc">I build full-stack web applications with discipline and a passion for
-                        getting <strong>1% better every day</strong>. Never stop learning, never stop growing.</p>
-                    <div class="hero-cta">
-                        <a href="#project" class="btn btn-primary">View My Work</a>
-                        <a href="#contact" class="btn btn-secondary">Get In Touch</a>
-                    </div>
-                </div>
-            </div>
-            <a href="#about" class="scroll-down" aria-label="Scroll down to About section"></a>
-        </section>
+<main id="top">
 
-        <section id="about">
-            <h1>About Me</h1>
-            <div>No infomation yet!</div>
-        </section>
+  <section class="hero wrap">
+    <div class="hero-text">
+      <p class="eyebrow">Software Engineering, Mae Fah Luang University</p>
+      <h1>I turn paper forms and manual steps into web workflows people can run.</h1>
+      <p class="lead">Fourth-year student. I learn a method in class, then use it on a real problem with the people who have it: a university office and a hospital pharmacy team.</p>
+      <p class="lead">Looking for a 16-week co-op in digital transformation, 24 May to 10 Sep 2027.</p>
+      <div class="cta">
+        <a class="btn" href="#projects">See the projects</a>
+        <a class="btn ghost" href="#contact">Contact me</a>
+      </div>
+    </div>
 
-        <section id="tech">
-            <h1>TechStack</h1>
-            <div class="tech-container">
-                <article class="card">
-                    <h3>HTML5</h3>
-                    <p>13 Apr 2026: HTML Layout</p>
-                    <p>21 Apr 2026: Semantic HTML</p>
-                </article>
-                <article class="card">
-                    <h3>CSS3</h3>
-                    <p>22 Apr 2026: CSS Layout</p>
-                    <p>22 Apr 2026: CSS Flexbox (display, justify-content, align, gap)</p>
-                    <p>04 May 2026: CSS Grid</p>
-                </article>
-                <article class="card">
-                    <h3>JavaScript</h3>
-                    <p>10 May 2026: Variables & Data Types</p>
-                    <p>12 May 2026: Functions - Arrow Functions</p>
-                    <p>18 May 2026: Array Methods</p>
-                    <p>1 Jun 2026: Async/Await & Promises</p>
-                </article>
-            </div>
-        </section>
+    <figure class="hero-fig" aria-label="A paper request form becomes a four step web workflow">
+      <svg viewBox="0 0 560 360" role="img">
+        <title>Paper form to web workflow</title>
+        <g class="paper">
+          <rect x="24" y="46" width="186" height="246" rx="6" class="sheet"/>
+          <rect x="44" y="68" width="96" height="10" rx="2" class="ink"/>
+          <rect x="44" y="98" width="146" height="6" rx="2" class="faint"/>
+          <rect x="44" y="116" width="120" height="6" rx="2" class="faint"/>
+          <rect x="44" y="134" width="146" height="6" rx="2" class="faint"/>
+          <rect x="44" y="152" width="92" height="6" rx="2" class="faint"/>
+          <rect x="44" y="180" width="146" height="34" rx="3" class="box"/>
+          <rect x="44" y="232" width="64" height="40" rx="3" class="box"/>
+          <path d="M120 262c10-14 22-14 30-4s18 8 28-6" class="sign"/>
+        </g>
+        <text x="117" y="322" class="cap" text-anchor="middle">Paper form, signed by hand</text>
 
-        <section id="project">
-            <h1>Project</h1>
-            <div id="github-projects" class="projects-container">
+        <path d="M230 170h56" class="arrow"/>
+        <path d="M278 162l10 8-10 8" class="arrow"/>
 
-            </div>
-        </section>
+        <path d="M330 70V280" class="track"/>
+        <circle class="tok" cx="330" cy="70" r="7"/>
+        <g class="step s1"><circle cx="330" cy="70" r="14"/><text x="356" y="66" class="lbl">Submit</text><text x="356" y="84" class="cap">online, with live status</text></g>
+        <g class="step s2"><circle cx="330" cy="140" r="14"/><text x="356" y="136" class="lbl">Approve</text><text x="356" y="154" class="cap">one queue for officers</text></g>
+        <g class="step s3"><circle cx="330" cy="210" r="14"/><text x="356" y="206" class="lbl">Print</text><text x="356" y="224" class="cap">tracked in the dashboard</text></g>
+        <g class="step s4"><circle cx="330" cy="280" r="14"/><text x="356" y="276" class="lbl">Hand over</text><text x="356" y="294" class="cap">with a claim code</text></g>
+        <g class="code"><rect x="452" y="262" width="84" height="30" rx="6"/><text x="494" y="282" text-anchor="middle">814079</text></g>
+      </svg>
+    </figure>
+  </section>
 
-        <section id="contact">
-            <h1>Contact</h1>
-            <p class="contact-desc">
-                Feel free to reach out!
-            </p>
-            <div class="contact-container">
+  <section id="projects" class="wrap">
+    <h2>Projects</h2>
 
-                <div class="contact-methods">
-                    <div class="contact-item">
-                        <img src="images/envelope-simple.svg" alt="email-icon" class="contact-icon">
-                        <div class="contact-info">
-                            <span class="label">Email</span>
-                            <span class="label-info">nongsaxso123@gmail.com</span>
-                        </div>
-                    </div>
+    <article class="proj reveal">
+      <div class="proj-text">
+        <p class="meta">Senior project, solo, 2026</p>
+        <h3>Online Document Printing Request System (ODPRS)</h3>
+        <p>The registrar's office took printing requests on a paper form, handed over in person. ODPRS moves the whole process onto the web, and it is now in use at the university.</p>
+        <ul>
+          <li>Submit, approve, print, then hand over with a claim code</li>
+          <li>Live status by email and in the app; one approval queue, a counter kiosk and a paper usage dashboard for officers</li>
+          <li>Audit log, Excel export and PDF request forms; sign-in limited to university Google accounts</li>
+          <li>Security designed against the OWASP Top 10; admins manage officers, departments and locations without a developer</li>
+          <li>Acceptance tested with the office staff before deployment</li>
+        </ul>
+        <p class="tech">Node.js, Express, EJS, PostgreSQL, Prisma, Passport, Puppeteer, Docker, Caddy</p>
+        <p class="links"><a href="https://github.com/nongsaxso123/Document-Printing-Request-System" target="_blank" rel="noopener">Code on GitHub</a></p>
+      </div>
+      <figure class="shots">
+        <div class="frame">
+          <div class="bar"><i></i><i></i><i></i></div>
+          <div class="screens">
+            <img src="images/odprs/1-new-request.jpg" alt="Request form where staff fill in what to print" class="on" width="1600" height="1000">
+            <img src="images/odprs/2-officer-queue.jpg" alt="Officer queue listing requests and their status" loading="lazy" width="1600" height="1147">
+            <img src="images/odprs/3-dashboard.jpg" alt="Monthly paper usage chart compared with the previous year" loading="lazy" width="1600" height="606">
+            <img src="images/odprs/4-kiosk.jpg" alt="Counter kiosk where people type their claim code" loading="lazy" width="1600" height="1000">
+          </div>
+        </div>
+        <div class="tabs" role="tablist" aria-label="ODPRS screens">
+          <button role="tab" aria-selected="true">Request form</button>
+          <button role="tab" aria-selected="false">Officer queue</button>
+          <button role="tab" aria-selected="false">Dashboard</button>
+          <button role="tab" aria-selected="false">Kiosk</button>
+        </div>
+        <figcaption>Screens use sample data. The interface is in Thai for the office staff.</figcaption>
+      </figure>
+    </article>
 
-                    <div class="contact-item">
-                        <img src="images/phone.svg" alt="phone-icon" class="contact-icon">
-                        <div class="contact-info">
-                            <span class="label">Phone</span>
-                            <span class="label-info">+66-964162194</span>
-                        </div>
-                    </div>
+    <article class="proj reveal">
+      <div class="proj-text">
+        <p class="meta">Tech lead, team of 5, 2026</p>
+        <h3>MALA Risk Screening</h3>
+        <p>Built with Chiang Rai Prachanukroh Hospital. Primary-care staff screen diabetes patients for metformin-associated lactic acidosis.</p>
+        <ul>
+          <li>Rule engine that checks the metformin dose against kidney function (eGFR)</li>
+          <li>The hospital admin edits thresholds as versions, without a code change</li>
+          <li>Tested with hospital staff, fixed what they raised, tested again, then handed over to the hospital</li>
+          <li>Three user roles, an append-only audit log for Thai PDPA and the Computer Crime Act, and 165 unit tests</li>
+        </ul>
+        <p class="tech">Next.js, React, TypeScript, PostgreSQL (Neon), Prisma, Zod, Vitest, Vercel</p>
+        <p class="links"><a href="https://github.com/tpose-corp/mala-risk-screening" target="_blank" rel="noopener">Code on GitHub</a></p>
+      </div>
+      <figure class="shots">
+        <div class="frame">
+          <div class="bar"><i></i><i></i><i></i></div>
+          <div class="screens">
+            <img src="images/mala/1-result.jpg" alt="Screening result showing the dose check against eGFR and the MALA risk score" class="on" loading="lazy" width="1600" height="900">
+            <img src="images/mala/2-inbox.jpg" alt="Hospital inbox of risk cases sent from primary-care units" loading="lazy" width="1600" height="900">
+            <img src="images/mala/3-criteria.jpg" alt="Admin page where the hospital edits screening thresholds as a new version" loading="lazy" width="1600" height="900">
+          </div>
+        </div>
+        <div class="tabs" role="tablist" aria-label="MALA screens">
+          <button role="tab" aria-selected="true">Screening result</button>
+          <button role="tab" aria-selected="false">Hospital inbox</button>
+          <button role="tab" aria-selected="false">Criteria versions</button>
+        </div>
+        <figcaption>Screens use sample patients from the seed data. The interface is in Thai for hospital staff.</figcaption>
+      </figure>
+    </article>
 
-                    <div class="contact-item">
-                        <img src="images/map-pin.svg" alt="location-icon" class="contact-icon">
-                        <div class="contact-info">
-                            <span class="label">Location</span>
-                            <span class="label-info">Chiang Rai, Thailand</span>
-                        </div>
-                    </div>
-                </div>
+    <article class="proj reveal">
+      <div class="proj-text">
+        <p class="meta">Software Security course, team project, 2026</p>
+        <h3>NoteVault Secure Build</h3>
+        <p>A deliberately weak Flask notes app. We threat-modelled it, attacked it, fixed it, then attacked it again.</p>
+        <ul>
+          <li>STRIDE over a data-flow diagram, then attacks on every endpoint and the container build</li>
+          <li>I owned login, session and secret handling: SQL injection in login, admin self-registration, a hard-coded JWT key, and unsalted MD5 passwords moved to argon2id</li>
+          <li>As a team we fixed all 14 findings (3 critical, 7 high) and replayed every attack to confirm it was blocked</li>
+        </ul>
+        <p class="tech">Python, Flask, SQLite, JWT, Docker, OWASP ZAP, Burp Suite, Trivy</p>
+        <p class="links"><a href="https://github.com/nongsaxso123/software-security" target="_blank" rel="noopener">Code on GitHub</a></p>
+      </div>
+      <figure class="vault" id="vault">
+        <div class="vault-head">
+          <span>Attacks replayed after the fixes</span>
+          <b><span id="blocked">0</span> of 14 blocked</b>
+        </div>
+        <div class="cells" id="cells"></div>
+        <div class="legend">
+          <span><i class="c"></i>Critical</span><span><i class="h"></i>High</span><span><i class="o"></i>Other</span><span><i class="b"></i>Blocked</span>
+        </div>
+        <p class="trivy">Container scan with Trivy after the fixes: <b>0 Critical, 0 High</b></p>
+      </figure>
+    </article>
+  </section>
 
-                <div class="contact-socials">
-                    <div class="social-header">
-                        Social Media
-                    </div>
-                    <div class="social-lists">
-                        <a href="https://www.linkedin.com/in/nongzax-undefined-337a23301/" target="_blank">
-                            <img src="images/linkedin-logo.svg" alt="linkedin-icon" class="social-icon">
-                        </a>
-                        <a href="https://github.com/nongsaxso123" target="_blank">
-                            <img src="images/github-logo.svg" alt="github-icon" class="social-icon">
-                        </a>
-                    </div>
-                </div>
+  <section id="about" class="wrap about reveal">
+    <h2>About</h2>
+    <div class="cols">
+      <p>I like taking something I was taught and trying it on a real problem. Threat modelling, the OWASP Top 10 and user testing all started as coursework. I used them with an office that still ran on paper and with a hospital team that needed a safer check before prescribing.</p>
+      <p>The goal is usually simple: fewer manual steps, and a system the people who own it can run without calling a developer. I learn fastest from people who show me how they work, and I am glad to take on how a team does things.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Education</dt><dd>B.Eng. Software Engineering, Mae Fah Luang University, 2022 to 2027. GPA 3.29</dd></div>
+      <div><dt>Co-op</dt><dd>Available 24 May to 10 Sep 2027. Can relocate to Lamphun</dd></div>
+      <div><dt>Languages</dt><dd>Thai (native), English (intermediate)</dd></div>
+    </dl>
+  </section>
 
-            </div>
-        </section>
-    </main>
+  <section id="skills" class="wrap reveal">
+    <h2>Skills</h2>
+    <dl class="skills">
+      <div><dt>Process</dt><dd>Process mapping, requirements (SRS, backlog), user acceptance testing with real users, user manuals</dd></div>
+      <div><dt>Web</dt><dd>HTML, CSS, JavaScript, TypeScript, Node.js, Express, Next.js, React</dd></div>
+      <div><dt>Data</dt><dd>SQL (PostgreSQL, SQLite), Prisma, Python, dashboards, Excel and CSV exports</dd></div>
+      <div><dt>Security</dt><dd>OWASP Top 10, STRIDE threat modelling, OWASP ZAP, Burp Suite, Trivy</dd></div>
+      <div><dt>DevOps</dt><dd>Git, Docker, Caddy, Vercel, GitHub Actions</dd></div>
+      <div><dt>AI tools</dt><dd>Claude Code. I plan the change, review the code it writes and test it myself</dd></div>
+    </dl>
+  </section>
 
-    <footer>
-        <p>&copy; 2026 Sorrawit Thanakhwang. Built with ❤️ and Passion</p>
-    </footer>
+  <section id="contact" class="wrap contact reveal">
+    <h2>Contact</h2>
+    <ul class="ways">
+      <li><a href="mailto:nongsaxso123@gmail.com"><svg viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span><small>Email</small>nongsaxso123@gmail.com</span></a></li>
+      <li><a href="tel:+66964162194"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span><small>Phone</small>+66 96 416 2194</span></a></li>
+      <li><a href="https://github.com/nongsaxso123" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span><small>GitHub</small>github.com/nongsaxso123</span></a></li>
+      <li><a href="https://www.linkedin.com/in/nongzax-undefined-337a23301/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg><span><small>LinkedIn</small>View profile</span></a></li>
+    </ul>
+    <p class="where">Based in Chiang Rai, Thailand.</p>
+  </section>
 
-    <script src="script.js">
+</main>
 
-    </script>
+<footer class="wrap">
+  <p>&copy; 2026 Sorrawit Thanakhwang</p>
+</footer>
 
+<script src="script.js"></script>
 </body>
-
 </html>

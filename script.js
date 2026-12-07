@@ -1,32 +1,53 @@
-const githubUsername = 'nongsaxso123';
+// Small enhancements only: the page reads fine without this file.
+{
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// 2. ใช้คำสั่ง fetch เพื่อวิ่งไปขอรายชื่อคลังเก็บของ (Repositories) มาจากหลังบ้าน GitHub
-fetch(`https://api.github.com/users/${githubUsername}/repos`)
-    .then(response => response.json())
-    .then(repos => {
-        const projectContainer = document.getElementById('github-projects');
+  // fade sections in as they scroll into view
+  const revealer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); revealer.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach(el => revealer.observe(el));
 
-        projectContainer.innerHTML = '';
+  // screenshot frames: tabs, plus slow autoplay while visible
+  const DUR = 5000;
+  document.querySelectorAll(".shots").forEach(fig => {
+    const imgs = [...fig.querySelectorAll(".screens img")];
+    const tabs = [...fig.querySelectorAll(".tabs button")];
+    let i = 0, timer = null, visible = false, held = false;
+    fig.style.setProperty("--dur", DUR + "ms");
+    const show = n => {
+      i = (n + imgs.length) % imgs.length;
+      imgs.forEach((im, k) => im.classList.toggle("on", k === i));
+      tabs.forEach((t, k) => {
+        t.setAttribute("aria-selected", k === i ? "true" : "false");
+        // restart the progress line
+        t.style.animation = "none"; void t.offsetWidth; t.style.animation = "";
+      });
+    };
+    const stop = () => { clearInterval(timer); timer = null; };
+    const play = () => { stop(); if (!still && visible && !held) timer = setInterval(() => show(i + 1), DUR); };
+    tabs.forEach((t, k) => t.addEventListener("click", () => { held = true; fig.classList.add("paused"); stop(); show(k); }));
+    fig.addEventListener("mouseenter", () => { fig.classList.add("paused"); stop(); });
+    fig.addEventListener("mouseleave", () => { if (!held) { fig.classList.remove("paused"); show(i); play(); } });
+    const watcher = new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible ? play() : stop(); }, { threshold: 0.4 });
+    watcher.observe(fig);
+    if (still) fig.classList.add("paused");
+  });
 
-        repos.forEach(repo => {
-            // คัดเอาเฉพาะโปรเจกต์ตัวเอง
-            if (!repo.fork) {
-                const cardHTML = `
-                    <div class="project-card">
-                        <div class="project-info">
-                            <h3>${repo.name}</h3>
-                            <p>${repo.description || '(No description)'}</p>
-                            <a href="${repo.html_url}" target="_blank">View Code on GitHub</a>
-                        </div>
-
-                        <img src="images/${repo.name}.jpg" alt="${repo.name} preview" class="project-img">
-                    </div>
-                `;
-                // หย่อนกล่องนี้ลงไปในตู้เปล่าบนหน้าเว็บ
-                projectContainer.innerHTML += cardHTML;
-            }
-        });
-    })
-    .catch(error => {
-        console.error('Error to fetch data:', error);
-    });
+  // NoteVault: 14 findings turn into blocked attacks
+  const cells = document.getElementById("cells");
+  const count = document.getElementById("blocked");
+  if (cells) {
+    const kinds = [..."ccc", ..."hhhhhhh", ..."oooo"];
+    const label = { c: "Crit", h: "High", o: "Other" };
+    cells.innerHTML = kinds.map(k =>
+      `<div class="cell ${k}"><span>${label[k]}</span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>`).join("");
+    const boxes = [...cells.children];
+    const run = () => {
+      if (still) { boxes.forEach(b => b.classList.add("done")); count.textContent = boxes.length; return; }
+      boxes.forEach((b, n) => setTimeout(() => { b.classList.add("done"); count.textContent = n + 1; }, 500 + n * 160));
+    };
+    const once = new IntersectionObserver(([e]) => { if (e.isIntersecting) { run(); once.disconnect(); } }, { threshold: 0.5 });
+    once.observe(document.getElementById("vault"));
+  }
+}
