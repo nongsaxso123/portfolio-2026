@@ -161,10 +161,10 @@
     ship.className = "ship"; ship.setAttribute("aria-hidden", "true");
     ship.innerHTML = '<span class="trail"></span><svg viewBox="0 0 68 34">' +
       '<path class="flame" d="M15 12 L0 17 L15 22 Z" fill="#ff8a3d"/>' +
-      '<path d="M19 9 L10 1 L28 8 Z M19 25 L10 33 L28 26 Z" fill="#8b5cf6"/>' +
+      '<path d="M19 9 L10 1 L28 8 Z M19 25 L10 33 L28 26 Z" fill="#f5b544"/>' +
       '<path d="M13 9 C32 6 52 8 67 17 C52 26 32 28 13 25 Z" fill="#ececf0"/>' +
-      '<ellipse cx="47" cy="17" rx="7.5" ry="4.2" fill="#38d4e8"/>' +
-      '<rect x="22" y="15.5" width="14" height="3" rx="1.5" fill="#8b5cf6"/></svg>';
+      '<ellipse cx="47" cy="17" rx="7.5" ry="4.2" fill="#e4e4e7"/>' +
+      '<rect x="22" y="15.5" width="14" height="3" rx="1.5" fill="#f5b544"/></svg>';
     h1.appendChild(ship);
     const box = h1.getBoundingClientRect(), r1 = l1.getBoundingClientRect(), r2 = l2.getBoundingClientRect();
     const a = { x: r1.left - box.left, w: r1.width, y: r1.top - box.top + r1.height * .55 };
